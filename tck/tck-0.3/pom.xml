@@ -102,10 +102,15 @@
                         endpoints from these env vars, defaulting to the Quarkus dev URL
                         (http://localhost:9999). Point them at the WildFly deployment instead,
                         otherwise every TCK transport client dials a port nothing is listening on.
+                        Advertise the public root, not the internal /a2a_jsonrpc_v0.3 and /a2a_rest_v0.3
+                        resource paths: only requests to the root pass through the routing filters, and
+                        A2AJsonRpcAcceptFilter is what sets the Accept header that picks the streaming or
+                        the non-streaming JSON-RPC resource method. Without it, a non-streaming request
+                        (Accept: */*) matches both and RESTEasy picks one arbitrarily per server start.
                     -->
                     <env>
-                        <SUT_JSONRPC_URL>http://${sut.host}/a2a_jsonrpc_v0.3</SUT_JSONRPC_URL>
-                        <SUT_REST_URL>http://${sut.host}/a2a_rest_v0.3</SUT_REST_URL>
+                        <SUT_JSONRPC_URL>http://${sut.host}</SUT_JSONRPC_URL>
+                        <SUT_REST_URL>http://${sut.host}</SUT_REST_URL>
                         <SUT_GRPC_URL>http://${sut.grpc.host}</SUT_GRPC_URL>
                     </env>
                     <jboss-home>${jboss.home}</jboss-home>
