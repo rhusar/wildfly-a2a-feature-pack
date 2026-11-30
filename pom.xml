@@ -88,7 +88,7 @@
         <version.jacoco.plugin>0.8.16</version.jacoco.plugin>
 
         <!-- Test dependencies -->
-        <version.arquillian>1.10.2.Final</version.arquillian>
+        <version.arquillian>1.11.0.CR1</version.arquillian>
         <version.wildfly.arquillian>5.1.0.Final</version.wildfly.arquillian>
         <version.wildfly.glow>2.2.0.Final</version.wildfly.glow>
         <version.wildfly.maven.plugin>6.2.0.Final</version.wildfly.maven.plugin>
